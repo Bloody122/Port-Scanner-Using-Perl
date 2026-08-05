@@ -1,0 +1,2 @@
+Admin login attempt from 192.168.1.55 failed. Contact admin@targetcompany.com.
+Secondary mail server found at 10.0.0.1 - alert security@targetcompany.com.

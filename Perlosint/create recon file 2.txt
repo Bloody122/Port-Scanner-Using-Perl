@@ -1,0 +1,25 @@
+echo #!/usr/bin/env perl > C:\PerlOSINT\recon.pl
+echo use strict; >> C:\PerlOSINT\recon.pl
+echo use warnings; >> C:\PerlOSINT\recon.pl
+echo use Net::DNS; >> C:\PerlOSINT\recon.pl
+echo use IO::Socket::INET; >> C:\PerlOSINT\recon.pl
+echo print "Enter target domain (e.g., example.com): "; >> C:\PerlOSINT\recon.pl
+echo my $target = ^<STDIN^>; >> C:\PerlOSINT\recon.pl
+echo chomp($target); >> C:\PerlOSINT\recon.pl
+echo print "\nTargeting Domain: $target\n\n"; >> C:\PerlOSINT\recon.pl
+echo print "[*] Querying DNS MX Records...\n"; >> C:\PerlOSINT\recon.pl
+echo my $resolver = Net::DNS::Resolver-^>new; >> C:\PerlOSINT\recon.pl
+echo my $mx_query = $resolver-^>query($target, 'MX'); >> C:\PerlOSINT\recon.pl
+echo if ($mx_query) { >> C:\PerlOSINT\recon.pl
+echo     foreach my $rr ($mx_query-^>answer) { >> C:\PerlOSINT\recon.pl
+echo         next unless $rr-^>type eq 'MX'; >> C:\PerlOSINT\recon.pl
+echo         print "    -^> Mail Server: " . $rr-^>exchange . " (Pref: " . $rr-^>preference . ")\n"; >> C:\PerlOSINT\recon.pl
+echo     } >> C:\PerlOSINT\recon.pl
+echo } else { print "    -^> No MX records found.\n"; } >> C:\PerlOSINT\recon.pl
+echo print "\n[*] Checking Web Port Availability...\n"; >> C:\PerlOSINT\recon.pl
+echo my @ports = (80, 20, 23, 25, 49, 53, 67, 68, 69, 88, 110, 111, 119, 123, 135, 137, 138, 139, 143, 161, 162, 179, 389, 445, 465, 514, 515, 520, 548, 554, 587, 631, 636, 873, 902, 989, 990, 993, 995, 1433, 1521, 1723, 3306, 3389, 5432, 5900, 443, 21, 22, 8080); >> C:\PerlOSINT\recon.pl
+echo foreach my $port (@ports) { >> C:\PerlOSINT\recon.pl
+echo     my $socket = IO::Socket::INET-^>new(PeerAddr =^> $target, PeerPort =^> $port, Proto =^> 'tcp', Timeout =^> 2); >> C:\PerlOSINT\recon.pl
+echo     if ($socket) { print "    -^> Port $port: OPEN\n"; close($socket); } >> C:\PerlOSINT\recon.pl
+echo     else { print "    -^> Port $port: CLOSED/FILTERED\n"; } >> C:\PerlOSINT\recon.pl
+echo } >> C:\PerlOSINT\recon.pl

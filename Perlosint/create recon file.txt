@@ -1,0 +1,25 @@
+echo #!/usr/bin/env perl > C:\PerlOSINT\recon.pl
+echo use strict; >> C:\PerlOSINT\recon.pl
+echo use warnings; >> C:\PerlOSINT\recon.pl
+echo use Net::DNS; >> C:\PerlOSINT\recon.pl
+echo use IO::Socket::INET; >> C:\PerlOSINT\recon.pl
+echo print "Enter target domain (e.g., example.com): "; >> C:\PerlOSINT\recon.pl
+echo my $target = ^<STDIN^>; >> C:\PerlOSINT\recon.pl
+echo chomp($target); >> C:\PerlOSINT\recon.pl
+echo print "\nTargeting Domain: $target\n\n"; >> C:\PerlOSINT\recon.pl
+echo print "[*] Querying DNS MX Records...\n"; >> C:\PerlOSINT\recon.pl
+echo my $resolver = Net::DNS::Resolver-^>new; >> C:\PerlOSINT\recon.pl
+echo my $mx_query = $resolver-^>query($target, 'MX'); >> C:\PerlOSINT\recon.pl
+echo if ($mx_query) { >> C:\PerlOSINT\recon.pl
+echo     foreach my $rr ($mx_query-^>answer) { >> C:\PerlOSINT\recon.pl
+echo         next unless $rr-^>type eq 'MX'; >> C:\PerlOSINT\recon.pl
+echo         print "    -^> Mail Server: " . $rr-^>exchange . " (Pref: " . $rr-^>preference . ")\n"; >> C:\PerlOSINT\recon.pl
+echo     } >> C:\PerlOSINT\recon.pl
+echo } else { print "    -^> No MX records found.\n"; } >> C:\PerlOSINT\recon.pl
+echo print "\n[*] Checking Web Port Availability...\n"; >> C:\PerlOSINT\recon.pl
+echo my @ports = my %services = (20 ="> "FTP Data", 21 ="> "FTP Control", 22 ="> "SSH", 23 ="> "Telnet", 25 ="> "SMTP", 49 ="> "TACACS+", 53 ="> "DNS", 67 ="> "DHCP Server", 68 ="> "DHCP Client", 69 ="> "TFTP", 80 ="> "HTTP", 88 ="> "Kerberos", 110 ="> "POP3", 111 ="> "RPCbind", 119 ="> "NNTP", 123 ="> "NTP", 135 ="> "MS RPC", 137 ="> "NetBIOS Name", 138 ="> "NetBIOS Datagram", 139 ="> "NetBIOS Session", 143 ="> "IMAP", 161 ="> "SNMP", 162 ="> "SNMP Trap", 179 ="> "BGP", 389 ="> "LDAP", 443 ="> "HTTPS", 445 ="> "SMB", 465 ="> "SMTPS", 514 ="> "Syslog", 515 ="> "LPD", 520 ="> "RIP", 548 ="> "AFP", 554 ="> "RTSP", 587 ="> "SMTP Submission", 631 ="> "IPP", 636 ="> "LDAPS", 873 ="> "Rsync", 902 ="> "VMware", 989 ="> "FTPS Data", 990 ="> "FTPS Control", 993 ="> "IMAPS", 995 ="> "POP3S", 1433 ="> "Microsoft SQL Server", 1521 ="> "Oracle Database", 1723 ="> "PPTP", 3306=> "MySQL", 3389 ="> "Remote Desktop (RDP)", 5432 ="> "PostgreSQL", 5900 ="> "VNC", 8080 ="> "HTTP Alternate"); { >> C:\PerlOSINT\recon.pl
+echo foreach my $port (@ports) { >> C:\PerlOSINT\recon.pl
+echo     my $socket = IO::Socket::INET-^>new(PeerAddr =^> $target, PeerPort =^> $port, Proto =^> 'tcp', Timeout =^> 2); { >> C:\PerlOSINT\recon.pl
+echo    if ($socket) { print "    -> Port $port ($service): OPEN\n"; close($socket);} >> C:\PerlOSINT\recon.pl
+echo     else { print "    -> Port $port ($service): CLOSED/FILTERED\n";} >> C:\PerlOSINT\recon.pl
+echo } >> C:\PerlOSINT\recon.pl

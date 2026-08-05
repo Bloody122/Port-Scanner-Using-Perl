@@ -1,0 +1,12 @@
+echo #!/usr/bin/env perl > C:\PerlOSINT\parser.pl
+echo use strict; >> C:\PerlOSINT\parser.pl
+echo use warnings; >> C:\PerlOSINT\parser.pl
+echo my $filename = 'dump.txt'; >> C:\PerlOSINT\parser.pl
+echo open(my $fh, '^<', $filename) or die $!; >> C:\PerlOSINT\parser.pl
+echo print "--- Starting OSINT Data Extraction ---\n"; >> C:\PerlOSINT\parser.pl
+echo while (my $line = ^<$fh^>) { >> C:\PerlOSINT\parser.pl
+echo     if ($line =~ /([a-zA-Z0-9._%%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/) { print "[EMAIL FOUND] $1\n"; } >> C:\PerlOSINT\parser.pl
+echo     if ($line =~ /(\b(?:[0-9]{1,3}\.){3}[0-9]{1,3}\b)/) { print "[IP FOUND]    $1\n"; } >> C:\PerlOSINT\parser.pl
+echo } >> C:\PerlOSINT\parser.pl
+echo close($fh); >> C:\PerlOSINT\parser.pl
+echo print "--- Extraction Complete ---\n"; >> C:\PerlOSINT\parser.pl
